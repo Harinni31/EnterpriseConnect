@@ -1,21 +1,37 @@
+
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 
 const authRoutes = require("./routes/auth.routes");
+const userRoutes = require("./routes/user.routes");
+const messageRoutes = require("./routes/message.routes");
 
 const app = express();
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 app.use(cors());
 app.use(helmet());
 app.use(morgan("dev"));
 
 app.get("/", (req, res) => {
-    res.send("EnterpriseConnect API Running...");
+
+    res.json({
+
+        success: true,
+        project: "EnterpriseConnect",
+        version: "1.0.0",
+        status: "Running"
+
+    });
+
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/messages", messageRoutes);
 
 module.exports = app;
