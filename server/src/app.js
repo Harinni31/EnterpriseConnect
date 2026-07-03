@@ -3,20 +3,19 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 
+const authRoutes = require("./routes/auth.routes");
+
 const app = express();
 
-// Middlewares
+app.use(express.json());
 app.use(cors());
 app.use(helmet());
 app.use(morgan("dev"));
-app.use(express.json());
 
-// Test Route
 app.get("/", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Welcome to EnterpriseConnect API 🚀"
-    });
+    res.send("EnterpriseConnect API Running...");
 });
+
+app.use("/api/auth", authRoutes);
 
 module.exports = app;
