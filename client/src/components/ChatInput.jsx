@@ -16,28 +16,26 @@ function ChatInput({ sendMessage }) {
 
     return (
 
-        <div
-            style={{
-                display: "flex",
-                padding: "15px"
-            }}
-        >
+        <div className="chat-input">
 
             <input
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Type a message..."
-                style={{
-                    flex: 1,
-                    padding: "10px"
+                placeholder="Type your message..."
+                onKeyDown={(e) => {
+
+                    if (e.key === "Enter") {
+
+                        submit();
+
+                    }
+
                 }}
             />
 
             <button
+                className="btn btn-primary"
                 onClick={submit}
-                style={{
-                    marginLeft: "10px"
-                }}
             >
 
                 Send

@@ -5,7 +5,7 @@ import Sidebar from "../components/Sidebar";
 import ChatBox from "../components/ChatBox";
 import ChatInput from "../components/ChatInput";
 import socket from "../services/socket";
-
+import "../styles/dashboard.css";
 function Dashboard() {
 
     const token = localStorage.getItem("token");

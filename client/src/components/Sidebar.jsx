@@ -1,34 +1,48 @@
 function Sidebar({ users, selectUser }) {
     return (
-        <div
-            style={{
-                width: "25%",
-                borderRight: "1px solid #ddd",
-                padding: "15px",
-                overflowY: "auto"
-            }}
-        >
-            <h3>Users</h3>
+        <div className="sidebar">
 
-            {users.map((user) => (
-                <div
-                    key={user.id}
-                    onClick={() => selectUser(user)}
-                    style={{
-                        padding: "12px",
-                        border: "1px solid #ccc",
-                        marginBottom: "10px",
-                        cursor: "pointer",
-                        borderRadius: "6px"
-                    }}
-                >
-                    <b>{user.name}</b>
+            <div className="sidebar-header">
 
-                    <br />
+                <h3>EnterpriseConnect</h3>
 
-                    <small>{user.email}</small>
-                </div>
-            ))}
+                <input
+                    className="search-box"
+                    placeholder="Search users..."
+                />
+
+            </div>
+
+            <div className="user-list">
+
+                {users.map((user) => (
+
+                    <div
+                        key={user.id}
+                        className="user-card"
+                        onClick={() => selectUser(user)}
+                    >
+
+                        <div className="avatar">
+
+                            {user.name.charAt(0).toUpperCase()}
+
+                        </div>
+
+                        <div className="user-info">
+
+                            <h5>{user.name}</h5>
+
+                            <small>{user.email}</small>
+
+                        </div>
+
+                    </div>
+
+                ))}
+
+            </div>
+
         </div>
     );
 }
